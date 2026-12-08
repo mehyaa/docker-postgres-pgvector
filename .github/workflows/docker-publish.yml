@@ -63,12 +63,13 @@ jobs:
 
       - name: Check if images exist in GHCR
         id: check
+        if: github.event_name == 'schedule'
         run: |
           master_sha="${{ steps.latest.outputs.master_sha }}"
           tag="${{ steps.latest.outputs.tag }}"
 
-          MASTER_IMAGE="ghcr.io/${{ github.actor }}/${{ env.IMAGE_NAME }}:18-alpine-${master_sha}"
-          STABLE_IMAGE="ghcr.io/${{ github.actor }}/${{ env.IMAGE_NAME }}:18-alpine-${tag}"
+          MASTER_IMAGE="ghcr.io/${{ github.actor }}/${{ env.IMAGE_NAME }}:19-alpine-${master_sha}"
+          STABLE_IMAGE="ghcr.io/${{ github.actor }}/${{ env.IMAGE_NAME }}:19-alpine-${tag}"
 
           skip_master="false"
           skip_stable="false"
@@ -106,12 +107,11 @@ jobs:
       fail-fast: false
       matrix:
         postgres:
-          - 13
-          - 14
           - 15
           - 16
           - 17
           - 18
+          - 19
         variant:
           - alpine
           - bookworm

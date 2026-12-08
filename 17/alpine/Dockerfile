@@ -2,8 +2,8 @@ FROM postgres:17-alpine AS builder
 
 RUN apk add --update --no-cache \
     build-base \
-    clang21 \
-    llvm21
+    clang22 \
+    llvm22
 
 COPY --from=pgvector-src / /usr/src/pgvector
 
